@@ -1,0 +1,910 @@
+<!doctype html><html lang="az"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Söz Xəzinəsi: ingilis dili oyunları</title>
+<meta name="claude:search" content="Azərbaycan dilində interfeysi olan ingilis dili söz oyunları. A2, B1, B1+ və B2 səviyyələrində cütləşdirmə, vaxt testi, hərf və cümlə qurma oyunları. Xal, seriya və səhv sözlərin təkrarı. English vocabulary word games.">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;600;800&family=Noto+Serif:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef0f8;--card:#fff;--ink:#1c1b3a;--mut:#65678a;--line:#d9dbea;--pri:#4b3fd1;--tile:#ffc857;--ok:#14855f;--no:#c9364f;color-scheme:light;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#141330;--card:#201f47;--ink:#f1f0ff;--mut:#a9a8d0;--line:#363466;--pri:#8d83ff;--ok:#3ccf9a;--no:#ff7088;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#141330;--card:#201f47;--ink:#f1f0ff;--mut:#a9a8d0;--line:#363466;--pri:#8d83ff;--ok:#3ccf9a;--no:#ff7088;color-scheme:dark}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 'Noto Sans',system-ui,sans-serif}
+main{max-width:480px;margin:auto;padding:16px}
+h1,h2,.word{font-family:'Noto Serif',Georgia,serif;margin:12px 0}h1{font-size:28px}h2{font-size:20px}
+button,input{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;min-height:48px}
+button{cursor:pointer;font-weight:600;transition:transform .12s,background .2s}button:active{transform:scale(.96)}:focus-visible{outline:3px solid var(--tile)}
+.pri{background:var(--pri);border-color:var(--pri);color:var(--bg)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.row>*{flex:1}.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.card{background:var(--card);border-radius:20px;padding:16px;margin:12px 0}.mut{color:var(--mut);font-size:14px}
+.bar{height:10px;background:var(--line);border-radius:9px;overflow:hidden}.bar i{display:block;height:100%;background:var(--tile);transition:width .4s}
+.tile{background:var(--tile);color:#2b2200;border:0;box-shadow:0 4px 0 #b9862a;flex:0 0 auto!important;min-width:46px}
+.game{text-align:left;min-height:88px}.game span{display:block;font-weight:400;font-size:13px;color:var(--mut)}
+.word{font-size:30px;text-align:center}.ok{background:var(--ok)!important;color:var(--bg)!important;animation:pop .35s}.no{background:var(--no)!important;color:var(--bg)!important;animation:shake .35s}
+.sel{border:2px solid var(--pri)}input{width:100%}
+svg{width:100%;height:110px;fill:var(--pri)}
+@keyframes pop{50%{transform:scale(1.06)}}@keyframes shake{25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body><main id="app"></main>
+<script>
+const RAW={
+A2:`borrow|borc almaq|f|Can I borrow your pen?
+journey|səyahət, yol|i|The journey took three hours.
+quiet|sakit|s|The library is very quiet.
+invite|dəvət etmək|f|I want to invite you to my party.
+weather|hava|i|The weather is nice today.
+cheap|ucuz|s|This phone is very cheap.
+decide|qərar vermək|f|You must decide today.
+neighbour|qonşu|i|Our neighbour has a big dog.
+dangerous|təhlükəli|s|Swimming here is dangerous.
+remember|xatırlamaq|f|I remember your name.
+ticket|bilet|i|I bought a ticket for the train.
+hungry|ac|s|The children are hungry.
+arrive|çatmaq, gəlmək|f|We will arrive at six.
+kitchen|mətbəx|i|She is cooking in the kitchen.
+always|həmişə|z|He always drinks tea.
+healthy|sağlam|s|Fruit is healthy food.
+forget|unutmaq|f|Do not forget your keys.
+holiday|tətil|i|We had a great holiday.
+busy|məşğul|s|I am busy this week.
+choose|seçmək|f|You can choose any book.
+angry|əsəbi|s|My father was angry with me.
+beautiful|gözəl|s|It is a beautiful garden.
+begin|başlamaq|f|The lessons begin at nine.
+bridge|körpü|i|We walked across the bridge.
+bright|parlaq|s|The sun is very bright.
+carry|daşımaq|f|Can you carry this bag?
+clean|təmiz|s|My room is clean.
+climb|dırmaşmaq|f|Boys like to climb trees.
+early|erkən|z|I get up early.
+empty|boş|s|The bottle is empty.
+expensive|bahalı|s|That car is expensive.
+famous|məşhur|s|He is a famous singer.
+finish|bitirmək|f|I must finish my homework.
+forest|meşə|i|Many animals live in the forest.
+friendly|mehriban|s|The people here are friendly.
+heavy|ağır|s|This box is heavy.
+island|ada|i|They live on a small island.
+learn|öyrənmək|f|We learn new words every day.
+market|bazar|i|Mother buys vegetables at the market.
+message|mesaj|i|I sent you a message.
+never|heç vaxt|z|I never eat fish.
+noisy|səs-küylü|s|The street is noisy.
+safe|təhlükəsiz|s|Your money is safe here.
+sell|satmaq|f|They sell fresh bread.
+small|kiçik|s|She has a small house.
+strong|güclü|s|He is very strong.
+travel|səyahət etmək|f|I love to travel by train.
+usually|adətən|z|I usually walk to school.
+village|kənd|i|My grandmother lives in a village.
+win|qazanmaq (qalib gəlmək)|f|Our team will win the game.
+airport|hava limanı|i|We met at the airport.
+answer|cavab|i|I know the answer.
+autumn|payız|i|Leaves fall in autumn.
+bake|bişirmək|f|I bake bread on Sundays.
+beach|çimərlik|i|We played on the beach.
+bill|hesab (ödəniş)|i|Can we have the bill?
+boring|darıxdırıcı|s|The film was boring.
+break|sındırmaq|f|Do not break the glass.
+build|tikmək|f|They build new houses.
+catch|tutmaq|f|Try to catch the ball.
+cloud|bulud|i|There is one cloud in the sky.
+corner|künc|i|The shop is on the corner.
+crowded|izdihamlı|s|The bus is crowded.
+dentist|diş həkimi|i|I visited the dentist.
+dirty|çirkli|s|Your shoes are dirty.
+dream|yuxu, arzu|i|I had a strange dream.
+dry|quru|s|The towel is dry.
+enjoy|zövq almaq|f|I enjoy music.
+explain|izah etmək|f|Please explain the rule.
+farmer|fermer|i|The farmer grows wheat.
+fix|təmir etmək|f|He can fix your bike.
+floor|döşəmə, mərtəbə|i|The bag is on the floor.
+guest|qonaq|i|We have a guest tonight.
+happen|baş vermək|f|What will happen next?
+heart|ürək|i|She has a kind heart.
+kind|mehriban|s|Be kind to animals.
+lake|göl|i|We swam in the lake.
+late|gec|s|Sorry, I am late.
+laugh|gülmək|f|His jokes make me laugh.
+lazy|tənbəl|s|My cat is lazy.
+lend|borc vermək|f|Can you lend me money?
+luggage|baqaj|i|My luggage is heavy.
+meal|yemək (öynə)|i|Breakfast is my favourite meal.
+mountain|dağ|i|The mountain is very high.
+move|köçmək, tərpətmək|f|We will move next month.
+nurse|tibb bacısı|i|The nurse helped me.
+pay|ödəmək|f|I will pay for lunch.
+pocket|cib|i|The key is in my pocket.
+prepare|hazırlamaq|f|I must prepare dinner.
+rain|yağış|i|The rain stopped.
+repeat|təkrar etmək|f|Please repeat the word.
+ring|üzük|i|She wears a gold ring.
+road|yol|i|The road is long.
+share|bölüşmək|f|Let us share the cake.
+soft|yumşaq|s|This pillow is soft.
+spend|xərcləmək|f|Do not spend all your money.
+station|stansiya, vağzal|i|The station is near here.
+thirsty|susuz|s|I am very thirsty.
+tired|yorğun|s|He looks tired.
+wait|gözləmək|f|Please wait here.
+address|ünvan|i|What is your address?
+adult|yetkin insan|i|Every adult needs a ticket.
+afraid|qorxmuş|s|I am afraid of snakes.
+agree|razılaşmaq|f|I agree with you.
+bathroom|hamam otağı|i|The bathroom is upstairs.
+believe|inanmaq|f|I believe you.
+blanket|yorğan, ədyal|i|I need a warm blanket.
+borrowed|borc alınmış|s|This is a borrowed book.
+brush|fırçalamaq|f|Brush your teeth twice a day.
+camera|kamera|i|My camera is new.
+careful|diqqətli|s|Be careful on the stairs.
+ceiling|tavan|i|The ceiling is white.
+change|dəyişmək|f|I want to change my job.
+clever|ağıllı|s|She is a clever girl.
+collect|toplamaq|f|I collect old coins.
+country|ölkə|i|Which country are you from?
+cousin|əmioğlu, xalaqızı|i|My cousin lives in Ganja.
+cry|ağlamaq|f|Babies often cry at night.
+deep|dərin|s|The river is deep.
+desert|səhra|i|Camels live in the desert.
+difficult|çətin|s|This question is difficult.
+draw|şəkil çəkmək|f|Children love to draw.
+engineer|mühəndis|i|My father is an engineer.
+evening|axşam|i|We walk every evening.
+exam|imtahan|i|The exam is tomorrow.
+excited|həyəcanlı (sevincli)|s|I am excited about the trip.
+fill|doldurmaq|f|Please fill the glass.
+follow|izləmək|f|Follow me, please.
+gift|hədiyyə|i|Thank you for the gift.
+grow|böyümək, yetişdirmək|f|Tomatoes grow in summer.
+hospital|xəstəxana|i|He is in hospital.
+hurt|ağrımaq, incitmək|f|My legs hurt.
+important|vacib|s|Water is very important.
+jump|tullanmaq|f|Frogs can jump far.
+leave|tərk etmək, getmək|f|We leave at noon.
+lose|itirmək|f|Do not lose your passport.
+map|xəritə|i|Look at the map.
+medicine|dərman|i|Take this medicine.
+narrow|dar|s|The street is narrow.
+newspaper|qəzet|i|He reads the newspaper.
+open|açmaq|f|Please open the window.
+plate|boşqab|i|Put it on the plate.
+quickly|tez, sürətlə|z|She ran home quickly.
+rich|varlı|s|He is very rich.
+send|göndərmək|f|I will send you a photo.
+slowly|yavaş-yavaş|z|Please speak slowly.
+strange|qəribə|s|I heard a strange noise.
+teach|öyrətmək|f|I teach maths.
+towel|dəsmal|i|This towel is wet.
+understand|başa düşmək|f|I understand the lesson.
+actor|aktyor|i|My favourite actor is in this film.
+alone|tək|z|She lives alone.
+animal|heyvan|i|The elephant is a big animal.
+apple|alma|i|I eat an apple every day.
+bank|bank|i|I work in a bank.
+bicycle|velosiped|i|He rides a bicycle to school.
+bird|quş|i|A bird is singing.
+birthday|ad günü|i|Today is my birthday.
+boat|qayıq|i|The boat is on the river.
+bread|çörək|i|This bread is fresh.
+breakfast|səhər yeməyi|i|I have breakfast at eight.
+bring|gətirmək|f|Please bring your book.
+brother|qardaş|i|My brother is a doctor.
+buy|almaq (satın)|f|I want to buy a car.
+chair|stul|i|Sit on this chair.
+cinema|kinoteatr|i|We went to the cinema.
+city|şəhər|i|Baku is a beautiful city.
+close|bağlamaq|f|Close the door, please.
+clothes|paltar|i|I need new clothes.
+cold|soyuq|s|The water is cold.
+colour|rəng|i|Blue is my favourite colour.
+cook|bişirmək|f|My father can cook well.
+cup|fincan|i|I want a cup of tea.
+dance|rəqs etmək|f|They dance very well.
+dark|qaranlıq|s|The room is dark.
+daughter|qız (övlad)|i|Their daughter is five.
+dinner|şam yeməyi|i|Dinner is ready.
+drink|içmək|f|You should drink more water.
+drive|sürmək (maşın)|f|Can you drive a car?
+fast|sürətli|s|This train is fast.
+flower|çiçək|i|She gave me a flower.
+friend|dost|i|He is my best friend.
+garden|bağ|i|We sit in the garden.
+glass|stəkan, şüşə|i|A glass of milk, please.
+happy|xoşbəxt|s|I am happy today.
+help|kömək etmək|f|Can you help me?
+house|ev|i|Their house is big.
+job|iş, peşə|i|She has a good job.
+key|açar|i|Where is my key?
+letter|məktub, hərf|i|I wrote a letter.
+listen|qulaq asmaq|f|Listen to the teacher.
+long|uzun|s|It is a long story.
+money|pul|i|I need some money.
+morning|səhər|i|Good morning to you.
+night|gecə|i|The night was cold.
+river|çay (axar)|i|The river is wide.
+school|məktəb|i|Our school is new.
+short|qısa, gödək|s|The lesson was short.
+sister|bacı|i|My sister likes music.
+sleep|yatmaq|f|I sleep eight hours.`,
+B1:`improve|yaxşılaşdırmaq|f|I want to improve my English.
+environment|ətraf mühit|i|We must protect the environment.
+confident|özünə inamlı|s|She feels confident before the exam.
+achieve|nail olmaq|f|You can achieve your goal.
+opportunity|fürsət|i|This is a great opportunity.
+available|mövcud, əlçatan|s|The room is available now.
+avoid|qaçınmaq|f|Try to avoid mistakes.
+experience|təcrübə|i|He has a lot of experience.
+recently|son vaxtlar|z|I have recently moved here.
+recommend|tövsiyə etmək|f|Can you recommend a good film?
+behaviour|davranış|i|His behaviour was very polite.
+necessary|zəruri|s|Sleep is necessary for health.
+reduce|azaltmaq|f|We need to reduce waste.
+advice|məsləhət|i|Thank you for your advice.
+suddenly|qəfildən|z|The lights suddenly went out.
+curious|maraqlanan|s|Cats are curious animals.
+develop|inkişaf etdirmək|f|Games develop your memory.
+challenge|çətin sınaq|i|Learning a language is a challenge.
+reliable|etibarlı|s|She is a reliable friend.
+apologise|üzr istəmək|f|You should apologise to him.
+accept|qəbul etmək|f|Please accept my gift.
+ancient|qədim|s|We visited an ancient castle.
+benefit|fayda|i|Exercise has one great benefit.
+borrowing|borc alma|i|Borrowing money can be risky.
+brave|cəsur|s|The brave boy saved the cat.
+compare|müqayisə etmək|f|Compare these two pictures.
+complain|şikayət etmək|f|Guests often complain about noise.
+damage|ziyan|i|The storm caused serious damage.
+decrease|azalmaq|f|Prices may decrease next month.
+delicious|dadlı|s|The soup was delicious.
+discover|kəşf etmək|f|Scientists discover new things.
+increase|artırmaq|f|We want to increase sales.
+knowledge|bilik|i|His knowledge of history is great.
+manage|idarə etmək|f|She can manage a big team.
+modern|müasir|s|They live in a modern flat.
+nervous|həyəcanlı, gərgin|s|I feel nervous before tests.
+polite|nəzakətli|s|Be polite to older people.
+prevent|qarşısını almaq|f|Vaccines prevent many diseases.
+provide|təmin etmək|f|Hotels provide clean towels.
+refuse|imtina etmək|f|You can refuse the offer.
+respect|hörmət etmək|f|We should respect our parents.
+rude|kobud|s|It is rude to shout.
+solution|həll yolu|i|We found a good solution.
+succeed|uğur qazanmaq|f|Work hard and you will succeed.
+support|dəstəkləmək|f|My friends always support me.
+traditional|ənənəvi|s|This is a traditional dish.
+usual|adi, həmişəki|s|He sat in his usual chair.
+valuable|qiymətli|s|Time is very valuable.
+wealthy|varlı|s|He comes from a wealthy family.
+worried|narahat|s|Mum is worried about me.
+ability|bacarıq|i|She has the ability to lead.
+admire|heyran olmaq|f|I admire your courage.
+afford|imkanı çatmaq|f|We cannot afford a new car.
+amazing|heyrətamiz|s|The view was amazing.
+amount|miqdar|i|A small amount is enough.
+annoy|əsəbiləşdirmək|f|Loud noises annoy me.
+appear|görünmək|f|Stars appear at night.
+arrange|təşkil etmək|f|Let us arrange a meeting.
+attend|iştirak etmək|f|Many people attend the concert.
+audience|tamaşaçılar|i|The audience loved the show.
+average|orta|s|The average age is twenty.
+belong|məxsus olmaq|f|These books belong to me.
+boundary|sərhəd|i|The river forms a boundary.
+career|karyera|i|He wants a career in medicine.
+celebrate|qeyd etmək|f|We celebrate Novruz in March.
+community|icma|i|Our community is very friendly.
+consider|nəzərdən keçirmək|f|Please consider my idea.
+crime|cinayət|i|Theft is a crime.
+culture|mədəniyyət|i|I love Japanese culture.
+customer|müştəri|i|The customer is waiting.
+deliver|çatdırmaq|f|They deliver food quickly.
+depend|asılı olmaq|f|Prices depend on the season.
+describe|təsvir etmək|f|Can you describe the man?
+disappointed|məyus|s|I was disappointed with the result.
+distance|məsafə|i|The distance is ten kilometres.
+effort|səy|i|Success needs effort.
+emergency|fövqəladə hal|i|Call this number in an emergency.
+equipment|avadanlıq|i|The equipment is new.
+exist|mövcud olmaq|f|Do ghosts exist?
+expect|gözləmək (ehtimal)|f|I expect good news.
+freedom|azadlıq|i|Everyone needs freedom.
+government|hökumət|i|The government made a new law.
+grateful|minnətdar|s|I am grateful for your help.
+habit|vərdiş|i|Reading is a good habit.
+include|daxil etmək|f|Prices include breakfast.
+injury|zədə, xəsarət|i|His injury is not serious.
+invent|ixtira etmək|f|Who did invent the telephone?
+knowledgeable|bilikli|s|Our guide was very knowledgeable.
+mention|adını çəkmək|f|Did he mention my name?
+notice|fikir vermək|f|Did you notice the change?
+offer|təklif etmək|f|They offer free lessons.
+patient|səbirli|s|A teacher must be patient.
+pollution|çirklənmə|i|Air pollution is a problem.
+promise|söz vermək|f|I promise to call you.
+protect|qorumaq|f|Glasses protect your eyes.
+receive|almaq (qəbul)|f|Did you receive my letter?
+research|tədqiqat|i|The research took two years.
+society|cəmiyyət|i|Education changes society.
+survive|sağ qalmaq|f|Plants cannot survive without water.
+various|müxtəlif|s|We sell various products.
+accident|qəza|i|He had a car accident.
+advantage|üstünlük|i|Height is an advantage in basketball.
+ancestor|əcdad|i|My ancestor was a sailor.
+announce|elan etmək|f|They will announce the results.
+anxious|narahat|s|He is anxious about the exam.
+apply|müraciət etmək|f|You can apply online.
+argue|mübahisə etmək|f|They often argue about money.
+atmosphere|atmosfer, ab-hava|i|The atmosphere was friendly.
+attract|cəlb etmək|f|Flowers attract bees.
+balance|tarazlıq|i|Keep your balance.
+behave|özünü aparmaq|f|Please behave yourself.
+blame|günahlandırmaq|f|Do not blame me.
+borrower|borcalan|i|The borrower must repay the loan.
+cause|səbəb olmaq|f|Smoking can cause cancer.
+climate|iqlim|i|The climate is changing.
+colleague|iş yoldaşı|i|My colleague helped me.
+compete|yarışmaq|f|Ten teams compete for the cup.
+connect|birləşdirmək|f|Connect the phone to the computer.
+continue|davam etmək|f|We will continue tomorrow.
+convenient|əlverişli|s|The location is very convenient.
+create|yaratmaq|f|Artists create beautiful things.
+damaged|zədələnmiş|s|The box was damaged.
+disease|xəstəlik|i|This disease is rare.
+educate|təhsil vermək|f|Schools educate children.
+encounter|rastlaşmaq|f|We may encounter some problems.
+entertain|əyləndirmək|f|Clowns entertain children.
+essential|mütləq lazım olan|s|Water is essential for life.
+evolve|təkamül etmək|f|Languages evolve over time.
+fortunately|xoşbəxtlikdən|z|Fortunately, nobody was hurt.
+generation|nəsil|i|Our generation uses the internet.
+goal|məqsəd|i|My goal is to speak fluently.
+harmful|zərərli|s|Smoke is harmful.
+honest|dürüst|s|Be honest with me.
+imagine|təsəvvür etmək|f|Imagine a world without cars.
+independent|müstəqil|s|She is very independent.
+influence|təsir göstərmək|f|Friends influence our choices.
+journalist|jurnalist|i|The journalist asked a question.
+manufacture|istehsal etmək|f|They manufacture furniture.
+memorise|əzbərləmək|f|Try to memorise these words.
+occur|baş vermək|f|Accidents occur at night.
+ordinary|adi|s|It was an ordinary day.
+organise|təşkil etmək|f|We organise a party every year.
+purpose|məqsəd, təyinat|i|What is the purpose of this?
+quality|keyfiyyət|i|The quality is excellent.
+realise|anlamaq, dərk etmək|f|I did not realise my error.
+refer|istinad etmək|f|Please refer to page ten.
+responsible|məsuliyyətli|s|He is a responsible worker.
+satisfied|razı|s|Are you satisfied with the service?
+skill|bacarıq, vərdiş|i|Cooking is a useful skill.
+suggest|təklif etmək|f|I suggest a short break.
+absence|yoxluq, qayıb|i|His absence was noticed.
+access|giriş imkanı|i|We have access to the library.
+achievement|nailiyyət|i|Winning was a great achievement.
+activity|fəaliyyət|i|Swimming is a healthy activity.
+actually|əslində|z|I actually enjoyed it.
+addiction|aludəçilik|i|Phone addiction is common.
+advertise|reklam etmək|f|They advertise online.
+aim|hədəf|i|Our aim is to help people.
+ashamed|utanmış|s|He felt ashamed of his words.
+assist|yardım etmək|f|Volunteers assist the doctors.
+assistant|köməkçi|i|The shop assistant was helpful.
+attempt|cəhd|i|It was my first attempt.
+attention|diqqət|i|Pay attention to the signs.
+attitudes|münasibətlər|i|Attitudes have changed.
+background|keçmiş təcrübə, arxa fon|i|He has a background in law.
+brief|qısa (müddətli)|s|We had a brief talk.
+budget|büdcə|i|The budget is limited.
+candidate|namizəd|i|Each candidate has five minutes.
+certain|əmin|s|I am certain about this.
+charity|xeyriyyə|i|She gives money to charity.
+cheerful|şən|s|He is always cheerful.
+citizen|vətəndaş|i|Every citizen has rights.
+commute|işə gedib-gəlmək|f|I commute by metro.
+competition|yarış|i|She won the competition.
+condition|vəziyyət, şərt|i|The car is in good condition.
+confuse|çaşdırmaq|f|These rules confuse me.
+contain|tərkibində olmaq|f|These nuts contain protein.
+contribution|töhfə|i|Thank you for your contribution.
+conversation|söhbət|i|We had a long conversation.
+courage|cəsarət|i|It takes courage to speak.
+decision|qərar|i|That was a wise decision.
+definitely|mütləq|z|I will definitely come.
+destroy|məhv etmək|f|Fire can destroy a forest.
+determine|müəyyən etmək|f|Genes determine eye colour.
+disadvantage|çatışmayan cəhət|i|Noise is a disadvantage here.
+economy|iqtisadiyyat|i|The economy is growing.
+encouraging|ürəkləndirici|s|The results are encouraging.
+energy|enerji|i|Children have lots of energy.
+entire|bütün|s|I spent the entire day reading.
+exhausted|taqətdən düşmüş|s|I was exhausted after work.
+explore|araşdırmaq, gəzib öyrənmək|f|We want to explore the old town.
+failure|uğursuzluq|i|Failure can teach us a lot.
+familiar|tanış|s|Her face looks familiar.
+feature|xüsusiyyət|i|This phone has a new feature.
+forgive|bağışlamaq|f|Please forgive me.
+gather|yığışmaq|f|People gather in the square.
+global|qlobal|s|This is a global problem.
+growth|artım|i|Economic growth is slow.
+guilty|günahkar|s|I feel guilty about it.
+ignorance|xəbərsizlik|i|Fear often comes from ignorance.`,
+"B1+":`encourage|həvəsləndirmək|f|Teachers encourage students to speak.
+consequence|nəticə, fəsad|i|Think about every consequence.
+efficient|səmərəli|s|This engine is very efficient.
+postpone|təxirə salmaq|f|We had to postpone the meeting.
+attitude|münasibət|i|She has a positive attitude.
+flexible|çevik|s|My working hours are flexible.
+persuade|razı salmaq|f|He tried to persuade me.
+evidence|sübut|i|There is no evidence for that.
+eventually|axırda, nəhayət|z|We eventually found the house.
+maintain|qoruyub saxlamaq|f|It is hard to maintain this speed.
+priority|prioritet|i|Safety is our first priority.
+ambitious|iddialı|s|He is young and ambitious.
+overcome|öhdəsindən gəlmək|f|She managed to overcome her fear.
+resource|resurs|i|Water is a precious resource.
+genuine|əsl, səmimi|s|He showed genuine interest.
+acquire|əldə etmək|f|Children acquire language quickly.
+deadline|son tarix|i|The deadline is on Friday.
+rarely|nadir hallarda|z|I rarely watch television.
+cautious|ehtiyatlı|s|Be cautious on icy roads.
+estimate|təxmin etmək|f|Can you estimate the cost?
+abandon|tərk etmək|f|They had to abandon the car.
+accurate|dəqiq|s|The map is very accurate.
+adapt|uyğunlaşmaq|f|Animals adapt to cold weather.
+beneficial|faydalı|s|Walking is beneficial for everyone.
+confirm|təsdiq etmək|f|Please confirm your booking.
+considerable|xeyli|s|It took considerable effort.
+contribute|töhfə vermək|f|Everyone can contribute to the project.
+decline|azalma, tənəzzül|i|There was a decline in sales.
+demand|tələb|i|The demand for water is rising.
+determined|qətiyyətli|s|She is determined to pass.
+emphasise|vurğulamaq|f|I want to emphasise this point.
+expand|genişləndirmək|f|The company plans to expand.
+generous|səxavətli|s|He is generous with his time.
+hesitate|tərəddüd etmək|f|Do not hesitate to ask.
+ignore|məhəl qoymamaq|f|You should not ignore the warning.
+impact|təsir|i|Technology has a huge impact.
+initial|ilkin|s|My initial idea was different.
+obstacle|maneə|i|Money was the main obstacle.
+outcome|yekun nəticə|i|Nobody knows the outcome.
+permanent|daimi|s|She found a permanent job.
+precise|dəqiq, konkret|s|Give me the precise time.
+require|tələb etmək|f|These plants require sunlight.
+reveal|üzə çıxarmaq|f|Tests reveal the truth.
+scarce|qıt|s|Food was scarce that winter.
+significant|əhəmiyyətli|s|There is a significant change.
+stubborn|inadkar|s|My brother is very stubborn.
+temporary|müvəqqəti|s|This is a temporary solution.
+thrive|çiçəklənmək|f|Small businesses thrive here.
+urgent|təcili|s|I have an urgent question.
+willingly|həvəslə|z|She willingly helped us.
+accomplish|yerinə yetirmək|f|We can accomplish this task.
+accommodate|yerləşdirmək|f|The hall can accommodate 500 people.
+analyse|təhlil etmək|f|We analyse the data.
+anxiety|narahatlıq|i|Exams cause anxiety.
+appreciate|qiymətləndirmək|f|I appreciate your help.
+approach|yanaşma|i|We need a new approach.
+appropriate|uyğun, münasib|s|Wear appropriate clothes.
+assess|qiymətləndirib ölçmək|f|Doctors assess the risk.
+assume|fərz etmək|f|I assume you are right.
+awareness|məlumatlılıq|i|The campaign raises awareness.
+barely|güclə|z|I could barely hear him.
+capacity|tutum|i|The tank has a large capacity.
+circumstance|şərait, hal|i|I would not do it in any circumstance.
+commitment|öhdəlik|i|Marriage is a serious commitment.
+concern|narahatlıq doğuran məsələ|i|Safety is our main concern.
+conclude|nəticəyə gəlmək|f|What can we conclude?
+conduct|aparmaq (tədqiqat)|f|They conduct experiments.
+crucial|həlledici|s|This step is crucial.
+dedicate|həsr etmək|f|I dedicate this song to my mother.
+deliberately|qəsdən|z|He deliberately broke the rule.
+distinguish|fərqləndirmək|f|Can you distinguish the colours?
+diverse|rəngarəng, müxtəlif|s|London is a diverse city.
+dominate|üstünlük təşkil etmək|f|Big firms dominate the market.
+emerge|ortaya çıxmaq|f|New problems may emerge.
+enable|imkan vermək|f|Computers enable us to work faster.
+exaggerate|şişirtmək|f|Do not exaggerate the problem.
+exceed|aşmaq, ötmək|f|Do not exceed the speed limit.
+furthermore|bundan əlavə|z|Furthermore, it is free.
+guarantee|zəmanət|i|The phone has a guarantee.
+highlight|önə çəkmək|f|The report will highlight the risks.
+identify|müəyyən etmək|f|Police could identify the man.
+illustrate|əyani göstərmək|f|Let me illustrate my point.
+interpret|şərh etmək|f|How do you interpret this?
+justify|haqq qazandırmaq|f|Nothing can justify violence.
+monitor|nəzarətdə saxlamaq|f|Nurses monitor the patients.
+moreover|üstəlik|z|The plan is cheap; moreover, it works.
+obtain|əldə etmək|f|You must obtain a visa.
+occasionally|hərdən|z|We occasionally eat out.
+perceive|dərk etmək|f|People perceive colours differently.
+potential|potensial|i|This student has great potential.
+pursue|arxasınca getmək|f|She wants to pursue her dream.
+relevant|aidiyyəti olan|s|Ask relevant questions.
+resolve|həll etmək|f|We must resolve this conflict.
+restrict|məhdudlaşdırmaq|f|Some countries restrict imports.
+retain|saxlamaq|f|The town will retain its charm.
+sufficient|kifayət qədər|s|One hour is sufficient.
+tackle|öhdəsinə girişmək|f|We must tackle pollution.
+tendency|meyil|i|He has a tendency to be late.
+thereby|bununla da|z|He resigned, thereby ending the crisis.
+widespread|geniş yayılmış|s|The damage was widespread.
+abstract|mücərrəd|s|Love is an abstract idea.
+accelerate|sürətləndirmək|f|The driver began to accelerate.
+accumulate|toplanmaq|f|Dust can accumulate quickly.
+adequate|yetərli|s|The food was adequate.
+alternative|alternativ|i|We have no alternative.
+apparent|aşkar|s|The reason became apparent.
+aspect|cəhət|i|We studied every aspect.
+boost|yüksəltmək|f|Exercise can boost energy.
+collaborate|əməkdaşlıq etmək|f|Two schools collaborate on this.
+compensate|əvəzini ödəmək|f|The firm will compensate the workers.
+competent|səriştəli|s|She is a competent manager.
+comprise|ibarət olmaq|f|Women comprise half of the staff.
+consistent|sabit, ardıcıl|s|His work is consistent.
+constitute|təşkil etmək|f|Twelve months constitute a year.
+constraint|məhdudiyyət|i|Time is a major constraint.
+controversial|mübahisəli|s|It is a controversial topic.
+cope|öhdəsindən gəlmək|f|I cannot cope with stress.
+credible|etibarlı, inandırıcı|s|We need a credible witness.
+criterion|meyar|i|Price is not the only criterion.
+decisive|qətiyyətli, həlledici|s|The team won a decisive victory.
+derive|törəmək, əldə etmək|f|Many words derive from Latin.
+deter|çəkindirmək|f|High prices deter buyers.
+devote|sərf etmək, həsr etmək|f|They devote weekends to family.
+dilemma|dilemma|i|I am facing a dilemma.
+discipline|nizam-intizam|i|Sport teaches discipline.
+dispute|mübahisə|i|The dispute lasted a year.
+drastic|kəskin|s|We need drastic action.
+eliminate|aradan qaldırmaq|f|We want to eliminate errors.
+empathy|empatiya|i|Nurses need empathy.
+endure|dözmək|f|They had to endure the cold.
+enforce|icra etdirmək|f|Police enforce the law.
+establish|təsis etmək|f|They plan to establish a school.
+evaluate|qiymətləndirmək|f|Teachers evaluate our progress.
+evident|aydın, açıq|s|It was evident that he lied.
+exclude|istisna etmək|f|The price does exclude tax.
+facilitate|asanlaşdırmaq|f|Apps facilitate learning.
+fundamental|əsaslı|s|This is a fundamental right.
+generate|hasil etmək|f|Wind turbines generate power.
+hence|buna görə də|z|The road was icy, hence the delay.
+impose|tətbiq etmək (məcburi)|f|They may impose a new tax.
+indicate|göstərmək|f|Studies indicate a clear link.
+insight|dərin anlayış|i|The book offers insight into history.
+integrity|dürüstlük|i|He is a man of integrity.
+intervene|müdaxilə etmək|f|The teacher had to intervene.
+mandatory|məcburi|s|Seat belts are mandatory.
+mutual|qarşılıqlı|s|We have mutual respect.
+negotiate|danışıqlar aparmaq|f|We need to negotiate the price.
+notion|anlayış, fikir|i|I reject that notion.
+overlook|gözdən qaçırmaq|f|Do not overlook small details.
+prejudice|qərəz|i|We must fight prejudice.
+accountable|hesabat verməli, cavabdeh|s|Leaders must be accountable.
+acquaintance|tanış (adam)|i|He is just an acquaintance.
+ambiguity|qeyri-müəyyənlik|i|Avoid ambiguity in contracts.
+anticipation|intizar|i|We waited in anticipation.
+arise|meydana çıxmaq|f|Problems may arise later.
+assert|qətiyyətlə bildirmək|f|They assert that it is safe.
+attribute|aid etmək|f|I attribute my success to luck.
+autonomy|muxtariyyət, sərbəstlik|i|Workers want more autonomy.
+bias|yanlılıq|i|The article shows bias.
+bond|bağ, əlaqə|i|There is a strong bond between them.
+breakthrough|böyük irəliləyiş|i|This is a medical breakthrough.
+burden|yük|i|I do not want to be a burden.
+cease|dayandırmaq|f|The factory will cease production.
+coherence|ardıcıllıq|i|The essay lacks coherence.
+collapse|çökmək|f|The old wall may collapse.
+compatible|uyğun gələn|s|The software is compatible with phones.
+compile|tərtib etmək|f|We compile a list of words.
+complement|tamamlamaq|f|Red wine can complement the dish.
+comprehend|qavramaq|f|I cannot comprehend this theory.
+conceive|təsəvvürə gətirmək|f|I cannot conceive of life without music.
+confine|məhdudlaşdırmaq|f|Please confine your answer to facts.
+confront|üzləşmək|f|We must confront the truth.
+consecutive|ardıcıl (bir-birinin ardınca)|s|It rained for three consecutive days.
+consensus|ümumi razılıq|i|We reached a consensus.
+contemporary|müasir|s|I like contemporary art.
+contrary|əks|s|He holds a contrary view.
+convince|inandırmaq|f|You cannot convince me.
+decade|onillik|i|Prices doubled in a decade.
+deficiency|çatışmazlıq|i|Iron deficiency causes fatigue.
+denote|bildirmək, işarə etmək|f|Red lines denote main roads.
+designate|təyin etmək|f|They designate this area a park.
+detect|aşkar etmək|f|Sensors detect smoke.
+deviate|kənara çıxmaq|f|Do not deviate from the plan.
+displace|yerindən çıxarmaq|f|Floods displace thousands of people.
+elaboration|ətraflı izah|i|The idea needs elaboration.
+eligible|hüququ çatan|s|You are eligible for a discount.
+entity|qurum, varlıq|i|The company is a separate entity.
+equivalent|bərabər, ekvivalent|s|One mile is equivalent to 1.6 km.
+erode|aşındırmaq|f|Waves erode the coast.
+explicitly|açıq şəkildə|z|The law explicitly bans it.
+feasibility|mümkünlük|i|We are studying the feasibility.
+fluctuation|dəyişkənlik|i|Price fluctuation is normal.
+foresee|qabaqcadan görmək|f|Nobody could foresee the crisis.
+implicit|üstüörtülü|s|There was implicit criticism.
+incorporate|daxil etmək, birləşdirmək|f|We incorporate games into lessons.
+inevitably|qaçılmaz olaraq|z|Costs inevitably rise.
+inhibit|ləngitmək|f|Fear can inhibit learning.
+initiative|təşəbbüs|i|She showed great initiative.
+legitimate|qanuni, əsaslı|s|That is a legitimate question.
+likewise|eynilə|z|He left, and I did likewise.`,
+B2:`acknowledge|etiraf etmək|f|I acknowledge my mistake.
+comprehensive|hərtərəfli|s|We need a comprehensive report.
+perspective|baxış bucağı|i|Travel gives you a new perspective.
+undermine|zəiflətmək|f|Rumours can undermine trust.
+reluctant|həvəssiz|s|He was reluctant to leave.
+implement|həyata keçirmək|f|They will implement the plan.
+phenomenon|hadisə, fenomen|i|This is a natural phenomenon.
+inevitable|qaçılmaz|s|Change is inevitable.
+nevertheless|buna baxmayaraq|z|It rained; nevertheless, we went out.
+allocate|ayırmaq (vəsait)|f|We must allocate more time.
+drawback|çatışmazlıq|i|The main drawback is the price.
+subtle|incə, güclə sezilən|s|There is a subtle difference.
+enhance|artırmaq, gücləndirmək|f|Music can enhance your mood.
+incentive|stimul|i|A bonus is a strong incentive.
+vulnerable|həssas, müdafiəsiz|s|Old people are vulnerable to cold.
+anticipate|qabaqcadan gözləmək|f|We anticipate some problems.
+sustainable|davamlı|s|We need sustainable energy.
+assumption|fərziyyə|i|That assumption is wrong.
+thoroughly|əsaslı surətdə|z|Wash your hands thoroughly.
+resilient|dözümlü|s|Children are very resilient.
+abundant|bol|s|The region has abundant water.
+advocate|müdafiə etmək (fikri)|f|Doctors advocate regular exercise.
+alleviate|yüngülləşdirmək|f|This medicine can alleviate pain.
+ambiguous|ikimənalı|s|His answer was ambiguous.
+benevolent|xeyirxah|s|A benevolent man paid the bill.
+coherent|ardıcıl, məntiqli|s|She gave a coherent explanation.
+compel|məcbur etmək|f|The law can compel them to pay.
+concise|yığcam|s|Keep your report concise.
+conspicuous|gözə çarpan|s|The sign is very conspicuous.
+deteriorate|pisləşmək|f|His health began to deteriorate.
+diligent|çalışqan|s|She is a diligent student.
+diminish|azalmaq|f|The pain will slowly diminish.
+feasible|həyata keçə bilən|s|Is this plan feasible?
+fluctuate|dəyişib durmaq|f|Oil prices fluctuate every day.
+hinder|mane olmaq|f|Bad roads hinder development.
+impartial|qərəzsiz|s|A judge must be impartial.
+indispensable|əvəzolunmaz|s|The phone has become indispensable.
+meticulous|hər detala diqqət edən|s|He is meticulous about his work.
+mitigate|təsirini azaltmaq|f|Trees mitigate the effects of heat.
+obsolete|köhnəlmiş|s|This machine is now obsolete.
+plausible|inandırıcı|s|That sounds like a plausible story.
+prevalent|geniş yayılmış|s|The disease is prevalent there.
+profound|dərin|s|The book had a profound effect.
+prosperous|firavan|s|It is a prosperous city.
+rigid|sərt, dəyişməz|s|The school has rigid rules.
+scrutinise|diqqətlə yoxlamaq|f|Experts scrutinise every detail.
+tangible|hiss olunan, real|s|We need tangible results.
+tedious|yorucu, darıxdırıcı|s|Copying data is tedious work.
+ubiquitous|hər yerdə rast gəlinən|s|Smartphones are now ubiquitous.
+viable|yaşaya bilən, real|s|Solar power is a viable option.
+adverse|əlverişsiz, mənfi|s|The drug has adverse effects.
+aggravate|ağırlaşdırmaq|f|Stress can aggravate the illness.
+albeit|hərçənd|z|He agreed, albeit slowly.
+ambivalent|tərəddüdlü (iki hissli)|s|I feel ambivalent about the offer.
+arbitrary|özbaşına|s|The decision seemed arbitrary.
+articulate|aydın ifadə etmək|f|He cannot articulate his feelings.
+attain|nail olmaq|f|Few people attain perfection.
+augment|artırmaq|f|She works nights to augment her income.
+bolster|möhkəmləndirmək|f|Praise can bolster confidence.
+candid|açıqürəkli|s|Give me your candid opinion.
+circumvent|yan keçmək|f|They tried to circumvent the law.
+coincide|üst-üstə düşmək|f|The holidays coincide this year.
+compelling|inandırıcı, tutarlı|s|She made a compelling argument.
+complacent|arxayın, özündənrazı|s|We must not become complacent.
+comply|riayət etmək|f|All firms must comply with the rules.
+concede|etiraf edib qəbul etmək|f|I concede that you are right.
+consolidate|birləşdirib möhkəmləndirmək|f|The team wants to consolidate its lead.
+contemplate|düşünüb-daşınmaq|f|I contemplate changing my job.
+contradict|zidd olmaq|f|The facts contradict his story.
+conventional|adi, ənənəvi|s|This is not a conventional method.
+convey|çatdırmaq (fikri)|f|Colours can convey emotions.
+curtail|ixtisar etmək|f|We had to curtail our spending.
+daunting|qorxuducu, ağır|s|It is a daunting task.
+deem|hesab etmək|f|Experts deem the bridge unsafe.
+depict|təsvir etmək|f|The paintings depict rural life.
+discrepancy|uyğunsuzluq|i|There is a discrepancy in the figures.
+disrupt|pozmaq, aksatmaq|f|Snow can disrupt traffic.
+elaborate|ətraflı, mürəkkəb|s|They made an elaborate plan.
+elicit|doğurmaq (reaksiya)|f|The question did elicit a smile.
+embrace|həvəslə qəbul etmək|f|We should embrace change.
+endeavour|cəhd, səy|i|Science is a human endeavour.
+entail|tələb etmək, özü ilə gətirmək|f|The job will entail travel.
+exacerbate|daha da pisləşdirmək|f|Drought will exacerbate hunger.
+explicit|açıq-aydın|s|I gave explicit instructions.
+foster|inkişafına şərait yaratmaq|f|Games foster creativity.
+hamper|çətinləşdirmək|f|Fog can hamper the search.
+implication|mümkün nəticə|i|Every implication was discussed.
+inherent|təbiətinə xas|s|Every sport has inherent risks.
+intricate|incə və mürəkkəb|s|The carpet has an intricate pattern.
+lucrative|gəlirli|s|He runs a lucrative business.
+notwithstanding|baxmayaraq|z|Injuries notwithstanding, they won.
+paramount|ən vacib|s|Safety is paramount.
+pragmatic|praqmatik|s|We need a pragmatic solution.
+precede|əvvəl gəlmək|f|Dark clouds often precede a storm.
+redundant|artıq, lazımsız|s|The second sentence is redundant.
+refute|təkzib etmək|f|No one could refute her claim.
+scrutiny|diqqətli yoxlama|i|The plan is under scrutiny.
+solely|yalnız|z|He is solely responsible.
+stringent|ciddi, sərt|s|The rules are stringent.
+unprecedented|görünməmiş|s|The storm caused unprecedented damage.
+accolade|tərif, mükafat|i|The prize is a great accolade.
+acumen|iti zəka, bacarıq|i|She has business acumen.
+adamant|qətiyyətli (inadla)|s|He was adamant about leaving.
+allude|eyham vurmaq|f|Did you allude to my mistake?
+amend|düzəliş etmək|f|Parliament may amend the law.
+apprehensive|ehtiyat edən, narahat|s|I feel apprehensive about flying.
+ascertain|dəqiqləşdirmək|f|We must ascertain the facts.
+austere|sadə, sərt|s|The room was austere.
+belittle|kiçiltmək|f|Never belittle your colleagues.
+bewildered|çaşqın|s|The tourists looked bewildered.
+catalyst|katalizator, təkan|i|The protest was a catalyst for change.
+cohesive|vəhdətli|s|They are a cohesive team.
+commence|başlamaq (rəsmi)|f|The trial will commence on Monday.
+condone|göz yummaq|f|We cannot condone cheating.
+conducive|əlverişli|s|Noise is not conducive to study.
+conjecture|ehtimal, güman|i|This is pure conjecture.
+corroborate|təsdiqləmək|f|Witnesses can corroborate the story.
+culminate|zirvəyə çatmaq|f|The festival will culminate in a concert.
+cumbersome|yöndəmsiz, ağır|s|The process is cumbersome.
+detrimental|zərərli|s|Lack of sleep is detrimental.
+dichotomy|ikiləşmə, ziddiyyət|i|There is a false dichotomy here.
+disparity|fərq, bərabərsizlik|i|The income disparity is growing.
+dissent|fikir ayrılığı|i|There was little dissent.
+eloquent|natiq, təsirli|s|She gave an eloquent speech.
+elusive|ələkeçməz|s|Success proved elusive.
+emulate|nümunə götürmək|f|Young players emulate their heroes.
+enigma|müəmma|i|He remains an enigma.
+ephemeral|ötəri|s|Fame can be ephemeral.
+eradicate|kökünü kəsmək|f|We aim to eradicate poverty.
+exemplary|nümunəvi|s|His behaviour was exemplary.
+fallacy|yanlış mülahizə|i|That is a common fallacy.
+fastidious|çox titiz|s|He is fastidious about food.
+formidable|zəhmli, çətin|s|We face a formidable opponent.
+futile|əbəs, nəticəsiz|s|All efforts were futile.
+gregarious|ünsiyyətcil|s|She is a gregarious person.
+impede|əngəlləmək|f|Snow may impede progress.
+impetus|təkan|i|The award gave new impetus to research.
+incessant|arasıkəsilməz|s|The incessant rain ruined the trip.
+indifferent|laqeyd|s|He seemed indifferent to criticism.
+ingenious|dahiyanə|s|It is an ingenious device.
+jeopardise|təhlükəyə atmaq|f|Do not jeopardise your career.
+juxtapose|yanaşı qoyub müqayisə etmək|f|The artists juxtapose old and new.
+lament|təəssüflənmək|f|Many people lament the loss.
+lenient|güzəştli|s|The judge was lenient.
+meagre|cüzi|s|They live on a meagre salary.
+novice|təcrübəsiz, yeni başlayan|i|I am a novice at chess.
+obscure|az tanınan, anlaşılmaz|s|He quoted an obscure poet.
+ostensibly|guya, zahirən|z|He left ostensibly for health reasons.
+placate|sakitləşdirmək|f|She tried to placate the crowd.
+quintessential|ən tipik|s|This is the quintessential English village.
+aberration|normadan kənarlaşma|i|The result was an aberration.
+acquiesce|susaraq razılaşmaq|f|He will not acquiesce to their demands.
+affluent|imkanlı, varlı|s|They live in an affluent area.
+altruistic|fədakar, təmənnasız|s|Her motives were altruistic.
+amiable|mehriban, xoşxasiyyət|s|Our host was amiable.
+anomaly|anomaliya|i|Scientists found an anomaly.
+antagonise|özünə qarşı qaldırmaq|f|Do not antagonise your boss.
+apathy|biganəlik|i|Voter apathy is rising.
+arduous|çox ağır, zəhmətli|s|It was an arduous journey.
+astute|fərasətli|s|He is an astute politician.
+audacious|cürətli|s|They made an audacious plan.
+banal|bayağı|s|The dialogue was banal.
+belligerent|davakar|s|He became belligerent.
+benign|zərərsiz, xoşxassəli|s|The tumour is benign.
+brevity|qısalıq|i|Brevity is a virtue.
+capricious|şıltaq, dəyişkən|s|The weather here is capricious.
+censure|qınamaq|f|The committee may censure him.
+circumspect|ehtiyatlı, götür-qoy edən|s|Officials were circumspect.
+coerce|zorla məcbur etmək|f|Nobody can coerce you to sign.
+complacency|arxayınlıq|i|Success can breed complacency.
+conciliatory|barışdırıcı|s|He spoke in a conciliatory tone.
+conundrum|çətin tapmaca|i|It is a real conundrum.
+credulous|sadəlövh|s|Credulous people believe rumours.
+cursory|səthi, ötəri|s|I gave it a cursory glance.
+debunk|ifşa etmək|f|Experts debunk such myths.
+deference|ehtiram|i|We stood in deference to him.
+deride|lağa qoymaq|f|Critics deride the idea.
+dormant|fəaliyyətsiz, yatmış|s|The volcano is dormant.
+dubious|şübhəli|s|The claim sounds dubious.
+empirical|təcrübəyə əsaslanan|s|We need empirical data.
+enumerate|sadalamaq|f|Let me enumerate the reasons.
+equivocal|qaçamaqlı, ikibaşlı|s|His reply was equivocal.
+esoteric|yalnız mütəxəssislərə anlaşılan|s|The topic is rather esoteric.
+exonerate|bəraət vermək|f|The evidence will exonerate her.
+extol|tərifləmək|f|Guides extol the local food.
+fervent|alovlu, ehtiraslı|s|He is a fervent supporter.
+flagrant|açıq-aşkar (kobud)|s|It was a flagrant violation.
+frugal|qənaətcil|s|My grandfather was frugal.
+garner|toplamaq (rəğbət)|f|The film may garner praise.
+hackneyed|çeynənmiş, köhnəlmiş|s|Avoid hackneyed phrases.
+haphazard|səliqəsiz, təsadüfi|s|The books lay in haphazard piles.
+iconic|simvolik, məşhur|s|The tower is iconic.
+impeccable|qüsursuz|s|Her manners are impeccable.
+implausible|inanılmaz, ağlabatmaz|s|The plot is implausible.
+inadvertently|bilmədən|z|I inadvertently deleted the file.
+incongruous|yerinə düşməyən|s|The modern door looks incongruous.
+insatiable|doymaq bilməyən|s|He has an insatiable curiosity.
+lethargic|süst, halsız|s|Heat makes me lethargic.
+magnanimous|alicənab|s|The winner was magnanimous.
+nuance|incəlik, məna çaları|i|Translators must catch every nuance.`};
+/* söz|cavab|s=sinonim, a=antonim */
+const SA={A2:'quiet|noisy|a,cheap|expensive|a,dangerous|safe|a,remember|forget|a,begin|finish|a,choose|pick|s,arrive|leave|a,beautiful|pretty|s,angry|mad|s,empty|full|a,small|little|s,strong|weak|a,early|late|a,always|never|a,famous|well-known|s',B1:'improve|worsen|a,confident|shy|a,reduce|increase|a,reliable|dependable|s,necessary|essential|s,suddenly|gradually|a,accept|refuse|a,ancient|modern|a,brave|fearless|s,polite|rude|a,wealthy|rich|s,discover|find|s,worried|anxious|s,achieve|accomplish|s,delicious|tasty|s','B1+':'encourage|discourage|a,postpone|delay|s,flexible|rigid|a,genuine|fake|a,rarely|frequently|a,cautious|careless|a,abandon|keep|a,accurate|inaccurate|a,beneficial|harmful|a,expand|shrink|a,permanent|temporary|a,scarce|plentiful|a,urgent|pressing|s,reveal|hide|a,obstacle|barrier|s',B2:'reluctant|eager|a,enhance|improve|s,inevitable|unavoidable|s,drawback|disadvantage|s,abundant|scarce|a,alleviate|worsen|a,concise|lengthy|a,diligent|lazy|a,hinder|assist|a,obsolete|outdated|s,tedious|boring|s,ubiquitous|rare|a,meticulous|careful|s,feasible|impossible|a,impartial|unbiased|s'};
+const POS={i:'isim',f:'feil',s:'sifət',z:'zərf'};
+const W={};for(const k in RAW)W[k]=RAW[k].split('\n').map(l=>{const[e,a,p,x]=l.split('|');return{e,a,p,x}});
+const ALL=Object.values(W).flat();
+let S={lv:null,goal:100,days:{},bad:{},good:{},best:0,theme:''};
+try{Object.assign(S,JSON.parse(localStorage.getItem('sozx'))||{})}catch(e){}
+const save=()=>{try{localStorage.setItem('sozx',JSON.stringify(S))}catch(e){}};
+const app=document.getElementById('app');let timer;
+const key=(n=0)=>{const d=new Date();d.setDate(d.getDate()-n);return d.toLocaleDateString('en-CA')};
+const mix=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+/* Səhv sözlərin seçilmə ehtimalı daha yüksəkdir */
+const pick=n=>W[S.lv].map(w=>[Math.random()**(1/(1+3*(S.bad[w.e]||0))),w]).sort((a,b)=>b[0]-a[0]).slice(0,n).map(x=>x[1]);
+const today=()=>S.days[key()]||0;
+const streak=()=>{let n=0,i=S.days[key()]?0:1;while(S.days[key(i)]){n++;i++}return n};
+const learned=()=>ALL.filter(w=>(S.good[w.e]||0)>=3).length;
+function mark(w,ok){if(ok){S.days[key()]=today()+10;S.good[w.e]=(S.good[w.e]||0)+1;if(S.bad[w.e]&&!--S.bad[w.e])delete S.bad[w.e]}else{S.bad[w.e]=Math.min((S.bad[w.e]||0)+2,6);S.good[w.e]=0}S.best=Math.max(S.best,streak());save();if(navigator.vibrate&&!ok)navigator.vibrate(120)}
+const say=t=>{try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='en-US';u.rate=.85;speechSynthesis.speak(u)}catch(e){}};
+const theme=()=>S.theme&&(document.documentElement.dataset.theme=S.theme);
+function h(html){app.innerHTML=html}
+const on=(sel,fn)=>app.querySelectorAll(sel).forEach((el,i)=>el.onclick=()=>fn(el,i));
+const top_=t=>`<div class="row"><button id="back" style="flex:0">Geri</button><h2 style="margin:0">${t}</h2></div>`;
+const back=()=>on('#back',home);
+
+function levels(){clearInterval(timer);h(`<h1>Söz Xəzinəsi</h1><p class="mut">Səviyyəni seç. İstənilən vaxt dəyişə bilərsən.</p><div class="grid">${Object.keys(W).map(k=>`<button class="tile" data-l="${k}" style="min-height:110px;font-size:30px">${k}</button>`).join('')}</div>`);on('[data-l]',b=>{S.lv=b.dataset.l;save();home()})}
+
+const GAMES=[['Cütləşdirmə','Sözü tərcüməsi ilə tap',match],['Vaxta qarşı','60 saniyəlik test',quiz],['Qarışıq hərflər','Hərflərdən söz düzəlt',letters],['Boşluğu doldur','Cümləyə uyğun söz',blank],['Cümlə qur','Sözləri sıraya düz',sentence],['Sinonim və antonim','Yaxın və əks mənanı tap',synant]];
+function home(){clearInterval(timer);const t=today(),bad=Object.keys(S.bad).length;
+h(`<div class="row"><h1>Söz Xəzinəsi</h1><button id="th" style="flex:0" aria-label="Rejimi dəyiş">◐</button></div>
+<div class="row"><button id="lv">Səviyyə: ${S.lv}</button><button id="st">Tərəqqi</button></div>
+<div class="card"><b>Bu gün ${t} / ${S.goal} xal</b><div class="bar"><i style="width:${Math.min(100,t/S.goal*100)}%"></i></div><p class="mut">Seriya: ${streak()} gün. Öyrənilmiş: ${learned()} söz. Təkrar gözləyən: ${bad}.</p></div>
+<div class="grid">${GAMES.map(g=>`<button class="game">${g[0]}<span>${g[1]}</span></button>`).join('')}</div>`);
+on('.game',(b,i)=>GAMES[i][2]());on('#lv',levels);on('#st',stats);
+on('#th',()=>{const dark=S.theme?S.theme=='dark':matchMedia('(prefers-color-scheme:dark)').matches;S.theme=dark?'light':'dark';save();theme()})}
+
+function end(n,total,again){clearInterval(timer);h(`${top_('Nəticə')}<div class="card"><div class="word">${n}${total?' / '+total:''}</div><p class="mut" style="text-align:center">düzgün cavab</p></div><div class="row"><button class="pri" id="ag">Yenidən oyna</button></div>`);back();on('#ag',again)}
+
+function match(){const set=pick(5);let sel,done=0,first=0,missed=new Set;
+h(`${top_('Cütləşdirmə')}<div class="grid" style="margin-top:14px">${mix(set).map((w,i)=>[w,i]).map(([w])=>`<button data-e="${w.e}">${w.e}</button><b></b>`).join('')}</div>`);
+const g=app.querySelector('.grid'),R=mix(set);g.querySelectorAll('b').forEach((x,i)=>x.outerHTML=`<button data-a="${R[i].e}">${R[i].a}</button>`);back();
+on('[data-e]',b=>{app.querySelectorAll('[data-e]').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');sel=b;say(b.dataset.e)});
+on('[data-a]',b=>{if(!sel)return;const w=set.find(x=>x.e==sel.dataset.e),a=sel,ok=b.dataset.a==w.e;
+if(ok){if(!missed.has(w.e)){mark(w,1);first++}[a,b].forEach(x=>{x.classList.add('ok');x.disabled=true});if(++done==5)setTimeout(()=>b.isConnected&&end(first,5,match),600)}
+else{missed.add(w.e);mark(w,0);[a,b].forEach(x=>x.classList.add('no'));setTimeout(()=>[a,b].forEach(x=>x.classList.remove('no','sel')),500)}sel=null})}
+
+function synant(){const L=SA[S.lv].split(',').map(x=>x.split('|')),set=pick(999).filter(w=>L.some(p=>p[0]==w.e)).slice(0,8);
+rounds(synant,(w,c,next)=>{const p=L.find(x=>x[0]==w.e),o=mix([p[1],...mix(L.map(x=>x[1]).filter(x=>x!=p[1]&&x!=w.e)).slice(0,3)]);options('Sinonim və antonim',`<div class="word">${w.e}</div><p style="text-align:center"><b>${p[2]=='s'?'Sinonimini':'Antonimini'} tap</b><br><span class="mut">${c}</span></p>`,w,o,next,'',p[1])},0,0,set)}
+function options(title,head,w,opts,next,sub='',ans){h(`${top_(title)}${sub}<div class="card">${head}</div><div class="grid">${opts.map(o=>`<button data-o="${o}">${o}</button>`).join('')}</div><p id="fb" class="mut"></p>`);back();let locked;
+on('[data-o]',b=>{if(locked)return;locked=1;const right=ans||opts.find(o=>o==w.a||o==w.e),ok=b.dataset.o==right;mark(w,ok);b.classList.add(ok?'ok':'no');if(!ok)app.querySelector(`[data-o="${right}"]`).classList.add('ok');
+app.querySelector('#fb').textContent=`${w.e} (${POS[w.p]}): ${w.a}. ${w.x}`;setTimeout(()=>b.isConnected&&next(ok),ok?900:2200)})}
+
+function quiz(){let left=60,n=0,tot=0;clearInterval(timer);
+const q=()=>{const w=pick(1)[0],o=mix([w.a,...mix(W[S.lv].filter(x=>x!=w)).slice(0,3).map(x=>x.a)]);options('Vaxta qarşı',`<div class="word">${w.e}</div>`,w,o,ok=>{tot++;n+=ok;q()},`<p id="tm">${left} saniyə</p>`)};
+q();timer=setInterval(()=>{const el=app.querySelector('#tm');if(!el)return clearInterval(timer);el.textContent=--left+' saniyə';if(left<=0)end(n,tot,quiz)},1000)}
+
+function rounds(game,ask,i=0,n=0,set=pick(8)){if(i==set.length)return end(n,set.length,game);ask(set[i],`${i+1} / ${set.length}`,ok=>rounds(game,ask,i+1,n+ok,set))}
+function blank(){rounds(blank,(w,c,next)=>options('Boşluğu doldur',`<b>${w.x.replace(new RegExp(w.e,'i'),'_____')}</b><div class="mut">${c}</div>`,w,mix([w.e,...mix(W[S.lv].filter(x=>x!=w&&x.p==w.p)).slice(0,3).map(x=>x.e)]),next))}
+
+function result(el,w,ok,text,next){mark(w,ok);el.classList.add(ok?'ok':'no');const fb=app.querySelector('#fb');fb.innerHTML=`<b>${text}</b><br>${w.a}<br>`;const b=document.createElement('button');b.className='pri';b.textContent='Növbəti';b.onclick=()=>next(ok);fb.append(b)}
+
+function listen(){rounds(listen,(w,c,next)=>{h(`${top_('Dinlə və yaz')}<div class="card"><p class="mut">${c}</p><div class="row"><button class="pri" id="pl">Sözü dinlə</button></div><p class="mut">Səs gəlmirsə, ipucu: ${w.a}</p></div><input id="in" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="İngiliscə yaz" aria-label="Cavab"><div class="row" style="margin-top:10px"><button id="chk">Yoxla</button></div><div id="fb"></div>`);back();say(w.e);on('#pl',()=>say(w.e));
+const inp=app.querySelector('#in');const check=()=>{if(inp.disabled||!inp.value.trim())return;inp.disabled=true;result(inp,w,inp.value.trim().toLowerCase()==w.e,w.e,next)};on('#chk',check);inp.onkeydown=e=>e.key=='Enter'&&check()})}
+
+function build(title,head,parts,target,joiner,w,next){let got=[],done;
+h(`${top_(title)}<div class="card">${head}</div><div class="card row" id="ans" style="min-height:80px"></div><div class="row" id="pool">${parts.map(p=>`<button class="tile">${p}</button>`).join('')}</div><div id="fb"></div>`);back();
+const ans=app.querySelector('#ans');
+on('#pool button',b=>{if(done||b.disabled)return;b.disabled=true;b.style.opacity=.3;const c=document.createElement('button');c.className='tile';c.textContent=b.textContent;ans.append(c);got.push(c);
+c.onclick=()=>{if(done)return;got=got.filter(x=>x!=c);c.remove();b.disabled=false;b.style.opacity=1};
+if(got.length==parts.length){done=1;result(ans,w,got.map(x=>x.textContent).join(joiner)==target,target,next)}})}
+const shuffled=a=>{let s,i=0;do s=mix(a);while(s.join()==a.join()&&++i<9);return s};
+function letters(){rounds(letters,(w,c,next)=>build('Qarışıq hərflər',`<b>${w.a}</b><div class="mut">${POS[w.p]}, ${c}</div>`,shuffled([...w.e]),w.e,'',w,next))}
+function sentence(){rounds(sentence,(w,c,next)=>build('Cümlə qur',`<b>“${w.a}” sözü olan cümləni qur</b><div class="mut">${c}</div>`,shuffled(w.x.split(' ')),w.x,' ',w,next))}
+
+function chart(n){const v=[...Array(n)].map((_,i)=>S.days[key(n-1-i)]||0),m=Math.max(S.goal,...v),bw=300/n;
+return `<div class="card"><b>Son ${n} gün: ${v.reduce((a,b)=>a+b)} xal</b><svg viewBox="0 0 300 100" preserveAspectRatio="none" role="img" aria-label="Xal qrafiki">${v.map((x,i)=>`<rect x="${i*bw+1}" y="${99-x/m*98}" width="${bw-2}" height="${x/m*98+1}" rx="2"/>`).join('')}</svg></div>`}
+function stats(){const L=learned(),total=Object.values(S.days).reduce((a,b)=>a+b,0),bad=ALL.filter(w=>S.bad[w.e]);
+const B=[['İlk addım',total>0],['100 xal',total>=100],['1000 xal',total>=1000],['3 günlük seriya',S.best>=3],['7 günlük seriya',S.best>=7],['10 söz',L>=10],['50 söz',L>=50]];
+h(`${top_('Tərəqqi')}<p>Öyrənilmiş söz: <b>${L}</b> / ${ALL.length}</p><p class="mut">Ardıcıl 3 düzgün cavab verilən söz öyrənilmiş sayılır.</p><div class="row">Gündəlik hədəf:${[50,100,200].map(g=>`<button data-g="${g}" class="${g==S.goal?'pri':''}">${g}</button>`).join('')}</div>${chart(7)}${chart(30)}
+<h2>Nişanlar</h2><div class="grid">${B.map(([n,ok])=>`<div class="card" style="margin:0;opacity:${ok?1:.4}">${ok?'🏅':'🔒'} ${n}</div>`).join('')}</div>
+<h2>Səhv etdiyim sözlər</h2><div class="card">${bad.map(w=>`<p><b>${w.e}</b>: ${w.a}<br><span class="mut">${w.x}</span></p>`).join('')||'Siyahı boşdur. Səhv etdiyin sözlər burada görünəcək.'}</div>`);back();on('[data-g]',b=>{S.goal=+b.dataset.g;save();stats()})}
+theme();S.lv&&W[S.lv]?home():levels();
+</script></body></html>
